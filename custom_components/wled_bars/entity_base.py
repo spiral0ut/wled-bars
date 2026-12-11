@@ -24,7 +24,7 @@ class BarsEntity(Entity):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, manager.entry.entry_id)},
             name=f"{manager.name} Bars",
-            manufacturer="WLED Bars",
+            manufacturer="WLED Strip Gauges",
             configuration_url=f"http://{manager.host}",
         )
 

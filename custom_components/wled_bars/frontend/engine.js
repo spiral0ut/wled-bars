@@ -1,4 +1,4 @@
-// Pure render engine for WLED Bars (browser side, used for the editor preview).
+// Pure render engine for WLED Strip Gauges (browser side, used for the editor preview).
 // Mirrors ../engine.py line-for-line; tests/parity.mjs checks both produce
 // identical frames. Change one, change the other.
 

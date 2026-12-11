@@ -175,7 +175,7 @@ def resolve_bar(managers: list, key: str, device: str | None = None):
     if wanted:
         managers = [m for m in managers if wanted in m.keys()]
         if not managers:
-            raise BarLookupError(f"No WLED Bars device named '{device}'")
+            raise BarLookupError(f"No WLED Strip Gauges device named '{device}'")
     found = [(m, rt) for m in managers for rt in m.find_bars(key)]
     if not found:
         where = f" on '{device}'" if wanted else ""
@@ -1173,7 +1173,7 @@ class BarsManager:
             except asyncio.CancelledError:
                 raise
             except Exception:  # noqa: BLE001 - never let the loop die
-                _LOGGER.exception("WLED Bars frame loop error")
+                _LOGGER.exception("WLED Strip Gauges frame loop error")
                 interval = 5.0
             try:
                 await asyncio.wait_for(self._wake.wait(), timeout=interval)

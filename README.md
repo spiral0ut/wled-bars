@@ -1,10 +1,10 @@
-# WLED Bars
+# WLED Strip Gauges
 
 Progress bars and status gauges on a WLED strip, set up visually inside Home Assistant.
 
 Drag across a picture of your strip to place a bar, point it at a sensor, timer or finish time, and style it with a live animated preview. No YAML, and no WLED segments to prepare.
 
-> **Status: early build (0.10.0).** In use on real hardware. Tests cover the render engine, frame logic and editor. The Home Assistant entity tests use stubs. See [Testing](#testing).
+> **Status: early build (0.10.1).** In use on real hardware. Tests cover the render engine, frame logic and editor. The Home Assistant entity tests use stubs. See [Testing](#testing).
 
 ## What a bar can do
 
@@ -25,12 +25,14 @@ Drag across a picture of your strip to place a bar, point it at a sensor, timer 
 
 ## Install
 
-1. Copy `custom_components/wled_bars` into your Home Assistant `config/custom_components/` folder or, with HACS: **HACS → ⋮ → Custom repositories**, add `https://github.com/spiral0ut/wled-bars` with type *Integration*, then download **WLED Bars**.
-2. Restart Home Assistant.
-3. **Settings → Devices & services → Add integration → WLED Bars**, enter the WLED IP address. WLED devices on the network are also discovered automatically.
-4. Open **WLED Bars** in the sidebar.
+Already using **WLED Bars**? Update it in HACS and restart Home Assistant. Your saved bars, layouts, dashboard cards, and `wled_bars.*` actions carry over.
 
-If a strip later gets a new IP address, open the device under **Settings → Devices & services → WLED Bars**, choose **⋮ → Reconfigure** and enter the new address. Its bars and settings are kept.
+1. Copy `custom_components/wled_bars` into your Home Assistant `config/custom_components/` folder or, with HACS: **HACS → ⋮ → Custom repositories**, add `https://github.com/spiral0ut/wled-bars` with type *Integration*, then download **WLED Strip Gauges**.
+2. Restart Home Assistant.
+3. **Settings → Devices & services → Add integration → WLED Strip Gauges**, enter the WLED IP address. WLED devices on the network are also discovered automatically.
+4. Open **WLED Strip Gauges** in the sidebar.
+
+If a strip later gets a new IP address, open the device under **Settings → Devices & services → WLED Strip Gauges**, choose **⋮ → Reconfigure** and enter the new address. Its bars and settings are kept.
 
 Requires Home Assistant 2024.8 or newer and WLED 0.13 or newer.
 
@@ -40,7 +42,7 @@ Requires Home Assistant 2024.8 or newer and WLED 0.13 or newer.
 - **Named layouts.** Choose *Manage layouts*, name a layout, tick the bars it should enable, and order them from back to front. Choose it under *Active layout* or activate its scene in a Home Assistant dashboard or automation. Layouts share each bar’s sensor, appearance and schedule. Bars added after a layout was saved switch off when that layout is activated. Changing the active switches or order by hand shows *Custom arrangement*. Renaming a layout keeps its scene entity ID.
 - **Physical strip map.** Choose *Physical map* for a live view arranged by WLED segment. Select an LED or a numbered endpoint to open *Inspect LED*. Under *Arrange runs* you can name, split, move, rotate and flip straight runs to match the installation. Drag a run or enter its horizontal and vertical position. The map uses physical LED numbers across the whole device. In JSON mode, a mapped LED on the selected linear segment also shows its segment-relative number. Choose *Use WLED segments* and save to return to the automatic map.
 - **Show bars underneath.** Open the upper bar’s *Unfilled LEDs* extra and choose *Show bars underneath*. Its empty LEDs reveal the next bar in the stack. Filled LEDs, scale marks, lit tips and whole-bar alerts still take priority. For example, a short red progress bar can run over a full blue background bar.
-- **Inspect LED.** In the strip overview, turn on *Inspect LED* and tap a dot or enter its number. The inspector shows the colour WLED Bars sends, which bar supplies it, and why other bars at that position are covered, passing through or hidden. A live draft, identify flash or notification flash appears when it takes over. For ordinary linear JSON segments the inspector gives both the segment LED and its physical strip number.
+- **Inspect LED.** In the strip overview, turn on *Inspect LED* and tap a dot or enter its number. The inspector shows the colour WLED Strip Gauges sends, which bar supplies it, and why other bars at that position are covered, passing through or hidden. A live draft, identify flash or notification flash appears when it takes over. For ordinary linear JSON segments the inspector gives both the segment LED and its physical strip number.
 - **Saving across tabs.** Undo applies to the strip where the edit was made. Independent changes are combined. If two editors change the same field differently, the second editor keeps its draft and asks you to review the saved version.
 - **Three basics, then add-ons:** every bar starts with just *Where on the strip*, *What it shows* and *Colour*. Everything else (flashing tip, begin & end markers, scale marks, target markers, motion, alerts, finish celebration, show-only-when…) is an add-on you attach from the *Add extras* tray and can remove again. Templates come with the add-ons that suit them already attached.
 - **Range:** for a sensor, set the reading that means an empty bar and the reading that means a full bar; the editor tells you what the current reading lights up, and the preview follows the live value until you drag *Simulate*.
@@ -65,7 +67,7 @@ Requires Home Assistant 2024.8 or newer and WLED 0.13 or newer.
 - **Copy to another strip:** with more than one strip, each bar card has *Copy to…*. The copy keeps its LEDs when they fit on the other strip and is otherwise fitted to that strip's length; if the name is taken there it gets a number.
 - **Save and load:** *Device settings → Backup* saves a strip's bars and settings to a file and loads one again, on the same strip or another. Loading shows what is in the file first, adds to or replaces the bars there, and can be undone straight afterwards.
 - **Names:** the editor says so when two bars on a strip share a name, because automations that use the name could not tell them apart.
-- **Dashboard card:** add the *WLED Bars* card to any dashboard (see [Dashboard card](#dashboard-card)).
+- **Dashboard card:** add the *WLED Strip Gauges* card to any dashboard (see [Dashboard card](#dashboard-card)).
 
 ### Two ways of sending frames (Device settings)
 
@@ -123,7 +125,7 @@ Leave out `bar` to flash a whole strip: `device: Desk strip` picks one, and with
 
 After an update, the card and the editor tell you if the browser is still running the previous version (or Home Assistant has not been restarted yet) instead of quietly showing the old one.
 
-Add the **WLED Bars** card from the dashboard's card picker. It shows the strip as it is right now, and one row per bar with its colour, what it is doing in plain words (*Showing*, *Hidden until 22:00*, *Switched off*…) and how full it is. Point at a row to mark that bar's LEDs on the strip; a hidden bar is sketched faintly in its place.
+Add the **WLED Strip Gauges** card from the dashboard's card picker. It shows the strip as it is right now, and one row per bar with its colour, what it is doing in plain words (*Showing*, *Hidden until 22:00*, *Switched off*…) and how full it is. Point at a row to mark that bar's LEDs on the strip; a hidden bar is sketched faintly in its place.
 
 While the strip's **Bars** switch is off, the card shows a dimmed preview of what would be displayed if it were on, and each row says *Would show* or why it would stay hidden.
 
@@ -151,7 +153,7 @@ Built after reading three existing projects:
 - **WLED Context Effects** – more effect types, but each is configured through config-flow forms and YAML, with no visual preview.
 - **WLED Live View Proxy** – a WebSocket bridge and live-view card; the bar logic is left to your own automations.
 
-WLED Bars borrows Task Map's per-LED JSON approach (so it coexists with normal WLED use), adds a realtime transport for smooth animation, and puts one render engine behind both the LEDs and the editor preview so what you design is what you get.
+WLED Strip Gauges borrows Task Map's per-LED JSON approach (so it coexists with normal WLED use), adds a realtime transport for smooth animation, and puts one render engine behind both the LEDs and the editor preview so what you design is what you get.
 
 ## Project layout
 

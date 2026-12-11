@@ -1,4 +1,4 @@
-"""Constants for WLED Bars."""
+"""Constants for WLED Strip Gauges."""
 
 DOMAIN = "wled_bars"
 

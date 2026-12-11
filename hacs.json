@@ -1,5 +1,5 @@
 {
-  "name": "WLED Bars",
+  "name": "WLED Strip Gauges",
   "render_readme": true,
   "homeassistant": "2024.8.0"
 }

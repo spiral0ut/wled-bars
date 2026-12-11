@@ -1,4 +1,4 @@
-"""WLED Bars: progress bars and status gauges on WLED strips."""
+"""WLED Strip Gauges: progress bars and status gauges on WLED strips."""
 from __future__ import annotations
 
 import logging
@@ -75,7 +75,7 @@ async def _async_setup_shared(hass: HomeAssistant) -> None:
         hass,
         frontend_url_path=PANEL_URL_PATH,
         webcomponent_name=PANEL_ELEMENT,
-        sidebar_title="WLED Bars",
+        sidebar_title="WLED Strip Gauges",
         sidebar_icon="mdi:led-strip-variant",
         module_url=module_url,
         embed_iframe=False,
@@ -114,7 +114,7 @@ async def _async_setup_shared(hass: HomeAssistant) -> None:
             wanted = str(data.get("device") or "").strip().lower()
             mgrs = [m for m in managers(hass).values() if not wanted or wanted in m.keys()]
             if not mgrs:
-                raise ServiceValidationError(f"No WLED Bars device named '{data.get('device')}'")
+                raise ServiceValidationError(f"No WLED Strip Gauges device named '{data.get('device')}'")
             leds = None
             if "start" in data or "end" in data:
                 lo, hi = sorted((int(data.get("start", 0)), int(data.get("end", data.get("start", 0)))))

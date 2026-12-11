@@ -1,4 +1,4 @@
-// WLED Bars frontend: the sidebar editor panel and the dashboard card.
+// WLED Strip Gauges frontend: the sidebar editor panel and the dashboard card.
 // Plain web components, no build step. The preview uses the same render
 // engine as the backend (engine.js mirrors engine.py).
 // Load matching frontend modules when Home Assistant switches release versions.
@@ -35,14 +35,14 @@ export function staleCheck(hass) {
 function staleNotice(stale) {
   if (!stale) return null;
   if (stale.kind === "restart") {
-    return h("div", { class: "stale" }, h("span", {}, "WLED Bars was updated. Restart Home Assistant to finish; until then some things here may not work."));
+    return h("div", { class: "stale" }, h("span", {}, "Restart Home Assistant to finish updating WLED Strip Gauges."));
   }
   const key = `wled_bars_reloaded_${stale.version}`;
   let tried = false;
   try { tried = sessionStorage.getItem(key) === "1"; } catch (_e) { /* private mode */ }
   const text = tried
-    ? `This browser is holding on to WLED Bars ${VERSION}; ${stale.version} is installed. Clear the cached files for this site, or hard-refresh (Ctrl/Cmd + Shift + R).`
-    : `WLED Bars ${stale.version} is installed, but this page is still running ${VERSION}.`;
+    ? `This browser is still showing WLED Strip Gauges ${VERSION}. Version ${stale.version} is installed. Clear the cached files for this site, or hard-refresh (Ctrl/Cmd + Shift + R).`
+    : `WLED Strip Gauges ${stale.version} is installed, but this page is still running ${VERSION}.`;
   return h("div", { class: "stale" }, h("span", {}, text),
     h("button", { onclick: async () => {
       try { sessionStorage.setItem(key, "1"); } catch (_e) { /* ignore */ }
@@ -196,7 +196,7 @@ export function importedSettings(file, base, adopted, adding) {
   return settings;
 }
 
-// What a chosen file holds, or null when it isn't a WLED Bars export.
+// What a chosen file holds, or null when it isn't a WLED Strip Gauges export.
 export function readExport(text) {
   let data;
   try { data = JSON.parse(text); } catch (_e) { return null; }
@@ -1547,7 +1547,7 @@ class WledBarsPanel extends HTMLElement {
       menu.narrow = this._narrow;
       top.append(menu);
     }
-    top.append(h("h1", {}, this._view === "edit" ? (this._draftIndex < 0 ? "New bar" : "Edit bar") : "WLED Bars"));
+    top.append(h("h1", {}, this._view === "edit" ? (this._draftIndex < 0 ? "New bar" : "Edit bar") : "WLED Strip Gauges"));
     if (this._view === "list" && this._devices.length > 1) {
       top.append(
         h("select", { onchange: (e) => this._selectDevice(e.target.value) },
@@ -1575,7 +1575,7 @@ class WledBarsPanel extends HTMLElement {
         h("div", { class: "card empty" },
           h("h2", {}, this._entry ? (this._error ? "Couldn’t load this strip" : "Loading strip…") : "No WLED device yet"),
           this._entry ? (this._error && h("button", { class: "btn", onclick: () => this._selectDevice(this._entry) }, "Retry"))
-            : h("p", { class: "dim" }, this._error || "Add one under Settings → Devices & services → Add integration → WLED Bars."))
+            : h("p", { class: "dim" }, this._error || "Add one under Settings → Devices & services → Add integration → WLED Strip Gauges."))
       );
       return;
     }
@@ -2124,7 +2124,7 @@ class WledBarsPanel extends HTMLElement {
       let found = null;
       try { found = readExport(await file.text()); } catch (_e) { /* unreadable */ }
       if (found) this._importDialog(found, file.name);
-      else this._toast(`“${file.name}” isn’t a file saved from WLED Bars`);
+      else this._toast(`“${file.name}” isn’t a file saved from WLED Strip Gauges`);
     } });
     this.shadowRoot.append(input);
     input.click();
@@ -3498,7 +3498,7 @@ class WledBarsPanel extends HTMLElement {
             dlg.close();
             this._render();
           } }, "Save")),
-        VERSION && h("div", { class: "dim sm", style: "padding:0 16px 12px;text-align:right" }, `WLED Bars ${VERSION}`),
+        VERSION && h("div", { class: "dim sm", style: "padding:0 16px 12px;text-align:right" }, `WLED Strip Gauges ${VERSION}`),
         this._lists
       );
     };
@@ -3776,7 +3776,7 @@ class WledBarsCard extends HTMLElement {
       const c = this._config;
       const dev = devices.find((d) => d.entry_id === c.entry_id || (c.device && d.name === c.device)) || (!c.entry_id && !c.device ? devices[0] : null);
       if (!dev) {
-        body.append(h("div", { class: "msg" }, devices.length ? "This strip is no longer set up in WLED Bars. Choose another in the card's settings." : "No WLED Bars strip is set up yet."));
+        body.append(h("div", { class: "msg" }, devices.length ? "This strip is no longer set up in WLED Strip Gauges. Choose another in the card's settings." : "Set up a strip in WLED Strip Gauges to use this card."));
         return;
       }
       this._dev = dev;
@@ -3788,7 +3788,7 @@ class WledBarsCard extends HTMLElement {
       this._unsub = unsub;
       this._timer = setInterval(() => this._tick(), 150);
     } catch (err) {
-      if (run === this._run) body.append(h("div", { class: "msg" }, `WLED Bars: ${err?.message || err}`));
+      if (run === this._run) body.append(h("div", { class: "msg" }, `WLED Strip Gauges: ${err?.message || err}`));
     }
   }
 
@@ -3980,7 +3980,7 @@ window.customCards = window.customCards || [];
 if (!window.customCards.some((c) => c.type === "wled-bars-card")) {
   window.customCards.push({
     type: "wled-bars-card",
-    name: "WLED Bars",
+    name: "WLED Strip Gauges",
     description: "What a WLED strip is showing right now, bar by bar, with optional switches.",
     preview: true,
     documentationURL: "https://github.com/spiral0ut/wled-bars#dashboard-card",
