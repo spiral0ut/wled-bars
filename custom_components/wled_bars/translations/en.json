@@ -10,7 +10,7 @@
         }
       },
       "confirm": {
-        "title": "WLED Bars",
+        "title": "WLED Strip Gauges",
         "description": "Use the WLED device **{name}** for progress and status bars?"
       },
       "reconfigure": {

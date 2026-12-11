@@ -575,7 +575,7 @@ async def main():
     for args, text in (
         ((both, "Progress"), "add 'device'"),
         ((both, "Nope"), "No WLED bar"),
-        ((both, "Progress", "Attic"), "No WLED Bars device"),
+        ((both, "Progress", "Attic"), "No WLED Strip Gauges device"),
         ((both, "Nope", "Other"), "on 'Other'"),
     ):
         try:

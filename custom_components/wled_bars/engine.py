@@ -1,4 +1,4 @@
-"""Pure render engine for WLED Bars.
+"""Pure render engine for WLED Strip Gauges.
 
 No Home Assistant imports. This file is mirrored line-for-line by
 frontend/engine.js (used for the editor preview); tests/parity.mjs checks that

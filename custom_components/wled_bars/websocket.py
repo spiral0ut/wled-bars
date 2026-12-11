@@ -13,7 +13,7 @@ from .manager import ConfigConflict
 def _manager(hass, connection, msg):
     mgr = hass.data.get(DOMAIN, {}).get(msg["entry_id"])
     if mgr is None:
-        connection.send_error(msg["id"], "not_found", "Unknown WLED Bars device")
+        connection.send_error(msg["id"], "not_found", "Unknown WLED Strip Gauges device")
     return mgr
 
 
